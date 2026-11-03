@@ -4,7 +4,19 @@ Python prototype and empirical pilot for **Research on Methods for Identifying C
 
 **Authors:** Dias Tleumurat (242048) and Serik Abay (242627), group CS-2407.
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DiasTleumurat/aws_terraform_network_configuration/blob/main/notebooks/Cloud_Configuration_Experiment.ipynb)
+
 The prototype reads Terraform HCL using `python-hcl2`, extracts AWS resources, and uses NetworkX to analyze resource references. Mode A checks security-group attributes. Mode B adds a graph-based check for potential public IPv4 SSH exposure. The study uses 36 constructed configurations: 8 development cases, 24 evaluation cases, and 4 uncertainty probes.
+
+## Run in Google Colab with graphs
+
+Open the notebook using the button above and choose **Runtime → Run all**. A CPU runtime is sufficient. Section 3 has a scenario selector: try `E05_a`, then `E05_b`, and rerun that cell to see why the route-table association changes the result.
+
+The notebook shows an interactive AWS resource graph, per-resource decisions, policy coverage charts, accuracy tables, and original versus new runtime measurements. It reruns the prototype with 48 development checks and 336 timing observations, compares all 168 decisions against the original evidence, and exports charts plus fresh results. Saved Terraform/Checkov evidence is audited but those tools are not rerun.
+
+Because this repository is private, Colab may require GitHub access to open the link. Alternatively, download [Cloud_Configuration_Experiment.ipynb](notebooks/Cloud_Configuration_Experiment.ipynb) and use **File → Upload notebook** in [Colab](https://colab.research.google.com/). The notebook embeds the study snapshot, so its execution needs no GitHub token or repository clone. [Colab supports notebook uploads](https://research.google.com/colaboratory/faq.html).
+
+Notebook source and helpers are in `notebooks/`. Rebuild the embedded snapshot with `python notebooks/build_notebook.py`. The original study code and its 43 frozen hashes remain unchanged; the notebook uses a separate lightweight runner for fresh measurements.
 
 ## Code and evidence
 

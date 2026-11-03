@@ -1,0 +1,28 @@
+Notebook validation, 3 November 2026
+
+The generated notebook was validated against nbformat 4.5 and all six code cells
+were executed in a fresh local Jupyter kernel on Windows with Python 3.12.14.
+The embedded study was extracted to a separate workspace. Its prototype
+dependencies were installed there, and detector subprocesses ran without the
+parent notebook's PYTHONPATH.
+
+Results:
+- Original evidence audit: PASS; all 43 frozen hashes unchanged.
+- Development checks in the new run: 48/48 passed.
+- All 168 decisions/reasons matched the original saved predictions.
+- 56 raw prototype outputs and 336 timing observations produced in a new folder.
+- Plotly graph serialization verified for all 28 evaluation/probe configurations;
+  every input node and edge was represented.
+- PNG decision and runtime charts generated and visually inspected.
+- Standalone interactive HTML and downloadable result ZIP generated.
+- Uploaded notebook contains no saved local outputs, so Colab displays the
+  results of the user's own execution.
+
+This validates execution in local Jupyter, not an authenticated hosted Colab
+session. A browser preview of the local interactive HTML could not be performed
+because the browser tool blocks file: URLs. Plotly structure and HTML generation
+were checked programmatically; hover/zoom behavior was not manually verified.
+
+The new harness imports the original detector and scoring function; it does not
+modify the frozen experiment or rerun Terraform/Checkov. Colab's current Python
+runtime, package availability, and browser access can affect execution.
