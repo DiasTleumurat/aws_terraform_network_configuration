@@ -1,0 +1,2 @@
+# Preserve the exact bytes of the frozen research inputs and evidence on checkout.
+* -text

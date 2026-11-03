@@ -1,0 +1,10 @@
+{
+  "audit": "PASS",
+  "frozen_files": 43,
+  "configurations": 36,
+  "raw_prototype_outputs": 56,
+  "timings": 336,
+  "reference_units": 48,
+  "documented_reference_disagreements": 1,
+  "terraform_valid": 36
+}

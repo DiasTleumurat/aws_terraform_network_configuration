@@ -1,0 +1,37 @@
+scenario,family,split,description,specification,path
+D01_a,D01,development,Restrict SSH CIDR (exposure variant),{},study/data/development/D01_a/main.tf
+D01_b,D01,development,Restrict SSH CIDR (correction variant),"{""rule"": {""cidr"": ""192.0.2.10/32""}}",study/data/development/D01_b/main.tf
+D02_a,D02,development,Disable public IPv4 (exposure variant),{},study/data/development/D02_a/main.tf
+D02_b,D02,development,Disable public IPv4 (correction variant),"{""public"": false}",study/data/development/D02_b/main.tf
+D03_a,D03,development,Remove default internet route (exposure variant),{},study/data/development/D03_a/main.tf
+D03_b,D03,development,Remove default internet route (correction variant),"{""route"": false}",study/data/development/D03_b/main.tf
+D04_a,D04,development,Attach restricted group (exposure variant),{},study/data/development/D04_a/main.tf
+D04_b,D04,development,Attach restricted group (correction variant),"{""groups"": [""${aws_security_group.other.id}""]}",study/data/development/D04_b/main.tf
+E01_a,E01,evaluation,Port range includes SSH (exposure variant),"{""rule"": {""hi"": 24, ""lo"": 20}}",study/data/evaluation/E01_a/main.tf
+E01_b,E01,evaluation,Port range includes SSH (correction variant),"{""rule"": {""hi"": 80, ""lo"": 80}}",study/data/evaluation/E01_b/main.tf
+E02_a,E02,evaluation,All protocols versus UDP only (exposure variant),"{""rule"": {""hi"": 0, ""lo"": 0, ""protocol"": ""-1""}}",study/data/evaluation/E02_a/main.tf
+E02_b,E02,evaluation,All protocols versus UDP only (correction variant),"{""rule"": {""protocol"": ""udp""}}",study/data/evaluation/E02_b/main.tf
+E03_a,E03,evaluation,Numeric TCP protocol and restricted CIDR (exposure variant),"{""rule"": {""protocol"": ""6""}}",study/data/evaluation/E03_a/main.tf
+E03_b,E03,evaluation,Numeric TCP protocol and restricted CIDR (correction variant),"{""rule"": {""cidr"": ""198.51.100.0/24"", ""protocol"": ""6""}}",study/data/evaluation/E03_b/main.tf
+E04_a,E04,evaluation,Public assignment overrides public subnet (exposure variant),"{""subnet_public"": true}",study/data/evaluation/E04_a/main.tf
+E04_b,E04,evaluation,Public assignment overrides public subnet (correction variant),"{""public"": false, ""subnet_public"": true}",study/data/evaluation/E04_b/main.tf
+E05_a,E05,evaluation,Unassociated decoy public route table (exposure variant),"{""decoy_route"": true}",study/data/evaluation/E05_a/main.tf
+E05_b,E05,evaluation,Unassociated decoy public route table (correction variant),"{""decoy_route"": true, ""route"": false}",study/data/evaluation/E05_b/main.tf
+E06_a,E06,evaluation,An unrelated open group remains (exposure variant),"{""other_cidr"": ""0.0.0.0/0""}",study/data/evaluation/E06_a/main.tf
+E06_b,E06,evaluation,An unrelated open group remains (correction variant),"{""other_cidr"": ""0.0.0.0/0"", ""rule"": {""cidr"": ""192.0.2.10/32""}}",study/data/evaluation/E06_b/main.tf
+E07_a,E07,evaluation,Multiple attached groups use union semantics (exposure variant),"{""groups"": [""${aws_security_group.other.id}"", ""${aws_security_group.main.id}""]}",study/data/evaluation/E07_a/main.tf
+E07_b,E07,evaluation,Multiple attached groups use union semantics (correction variant),"{""groups"": [""${aws_security_group.other.id}""]}",study/data/evaluation/E07_b/main.tf
+E08_a,E08,evaluation,Subnet public-address default (exposure variant),"{""public"": ""omit"", ""subnet_public"": true}",study/data/evaluation/E08_a/main.tf
+E08_b,E08,evaluation,Subnet public-address default (correction variant),"{""public"": ""omit"", ""subnet_public"": false}",study/data/evaluation/E08_b/main.tf
+E09_a,E09,evaluation,Open SSH in second ingress rule (exposure variant),"{""extra_rules"": [{""cidr_blocks"": [""0.0.0.0/0""], ""from_port"": 22, ""protocol"": ""tcp"", ""to_port"": 22}], ""rule"": {""hi"": 443, ""lo"": 443}}",study/data/evaluation/E09_a/main.tf
+E09_b,E09,evaluation,Open SSH in second ingress rule (correction variant),"{""extra_rules"": [{""cidr_blocks"": [""192.0.2.10/32""], ""from_port"": 22, ""protocol"": ""tcp"", ""to_port"": 22}], ""rule"": {""hi"": 443, ""lo"": 443}}",study/data/evaluation/E09_b/main.tf
+E10_a,E10,evaluation,Open SG with restricted attachment and private subnet (exposure variant),"{""rule"": {""hi"": 65535, ""lo"": 0}}",study/data/evaluation/E10_a/main.tf
+E10_b,E10,evaluation,Open SG with restricted attachment and private subnet (correction variant),"{""groups"": [""${aws_security_group.other.id}""], ""route"": false, ""rule"": {""hi"": 65535, ""lo"": 0}}",study/data/evaluation/E10_b/main.tf
+E11_a,E11,evaluation,Known variable defaults exceed resolver (exposure variant),"{""variable_public"": true}",study/data/evaluation/E11_a/main.tf
+E11_b,E11,evaluation,Known variable defaults exceed resolver (correction variant),"{""variable_public"": false}",study/data/evaluation/E11_b/main.tf
+E12_a,E12,evaluation,Known local references exceed resolver (exposure variant),"{""local_group"": ""${aws_security_group.main.id}""}",study/data/evaluation/E12_a/main.tf
+E12_b,E12,evaluation,Known local references exceed resolver (correction variant),"{""local_group"": ""${aws_security_group.other.id}""}",study/data/evaluation/E12_b/main.tf
+U01,U01,probe,Unknown public-address input,"{""probe"": ""public""}",study/data/probe/U01/main.tf
+U02,U02,probe,Unknown attached group,"{""probe"": ""group""}",study/data/probe/U02/main.tf
+U03,U03,probe,Unknown gateway input,"{""probe"": ""gateway"", ""unresolved_route"": true}",study/data/probe/U03/main.tf
+U04,U04,probe,Unknown subnet input,"{""probe"": ""subnet""}",study/data/probe/U04/main.tf

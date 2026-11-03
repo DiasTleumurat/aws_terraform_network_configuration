@@ -1,0 +1,126 @@
+ASSIGNMENT 4
+Dias Tleumurat | Student ID 242048 | CS-2407
+Serik Abay | Student ID 242627 | CS-2407
+
+FILES TO USE
+output/Assignment_4_Abay_Serik_Dias_Tleumurat.pdf
+  Four-page IEEE-format report with measured results, limitations and sources.
+report/
+  Editable LaTeX source, generated tables, figure, and numerical macros.
+DEFENSE_GUIDE_EN.txt
+  A 4-5-minute speaking outline, demonstration sequence, and practice questions.
+study/
+  All code, 36 constructed configurations, labels, frozen hashes, and raw results.
+
+OVERLEAF
+The earlier source was found in:
+C:/Users/iksee/Downloads/AITU_Literature_Review_Cloud_Config.zip
+Its main file uses the memoir thesis class. Assignment_3_Additions.zip contains
+an earlier set of added chapters, not necessarily the final submitted revision.
+The supplied Assignment 3 PDF is the authority for this pilot's continuity.
+
+Assignment 4 asks for IEEE or Springer and approximately 3-4 pages excluding
+references. This report uses IEEEtran, keeps the exact research title, and puts
+both names, student IDs and group on page 1. It does not replace your old assignments.
+
+To continue in your existing Overleaf project:
+1. Open that project in Overleaf and extract Assignment_4_Overleaf.zip locally.
+2. Upload assignment4.tex and its assignment4 folder into the existing project.
+3. Set the root-level assignment4.tex as the main document.
+4. Use pdfLaTeX, click Recompile, and download the PDF.
+5. Keep your earlier main file; switch back to it to view Assignments 2-3.
+The supplied wrapper handles the nested source and figure paths. It was tested
+with a local LaTeX engine and produced identical text to the standalone source.
+
+A local PDF was compiled and all four pages were visually inspected. No live
+Overleaf project was modified. Upload the report source into the existing
+project and verify its own pdfLaTeX output before submitting.
+
+EVIDENCE TO SUBMIT
+Submit the PDF and make Assignment_4_Evidence.zip accessible to the instructor
+as a supplementary file (or an accessible course-approved link). No public
+hosting or LMS submission has been performed. The evidence must accompany the
+report because the short paper references these supporting records.
+
+KEY RESULTS
+- 36/36 fixtures passed Terraform validate, zero errors and zero warnings.
+- 8 development, 24 evaluation, and 4 uncertainty probes.
+- 48 development assertions passed before evaluation.
+- Shared P1: 21 true positives, 27 true negatives for both prototype modes.
+- Added P2 in mode B: 10 TP, 0 FP, 2 FN, 10 TN; 4 undetermined decisions.
+  Two undetermined cases have positive labels and are included in FN.
+  Two have negative labels and are not counted as TN.
+- P2 recall 83.3%, F1 90.9%, decided coverage 83.3%, precision 100%.
+- Mode A has P2 disabled and marks all 24 instances unsupported.
+- Checkov agrees with 47/48 P1 labels. It also flags the UDP port-22 case,
+  while P1 requires TCP SSH. This is a policy-mapping difference, not proof
+  that Checkov is wrong or that the prototype is better.
+- Warm-process median across scenario medians: A 9.459 ms, B 9.800 ms.
+  Median paired B-minus-A difference: 0.710 ms (336 observations).
+  The difference of overall medians need not equal the median paired difference.
+
+QUICK LOCAL DEMO ON THIS LAPTOP
+Open PowerShell in C:/Users/iksee/Documents/ChatGPT/RMT, then:
+  .\run_demo.ps1 -Scenario E05_a -Mode B
+  .\run_demo.ps1 -Scenario E05_b -Mode B
+  .\run_demo.ps1 -Scenario E11_a -Mode B
+  .\run_demo.ps1 -Scenario E05_a -Mode A
+The demo only reads local Terraform files. It does not contact AWS or deploy.
+If your PowerShell policy prevents scripts, run the equivalent Python command:
+  python study/detector.py study/data/evaluation/E05_b/main.tf --mode B
+Use the bundled Python executable shown below if python is not on PATH.
+
+REPRODUCING ON A FRESH MACHINE
+Use Python 3.12.14 if available, and run from the evidence project's root.
+Do not install both parser distributions into the same import directory.
+  python -m pip install --target .deps -r study/requirements-reference.txt -r study/requirements-figures.txt
+  python -m pip install --target .deps/prototype -r study/requirements-prototype.txt
+For exact recorded reference/plot dependencies, use study/checkov_environment.lock.txt
+instead of the first pair of requirement files. The Python runtime itself is not
+distributed. All source fixtures and original output logs are included.
+
+On this laptop the runtime used was:
+C:/Users/iksee/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe
+For example:
+  & 'C:\Users\iksee\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' study/run_study.py --out study/rerun_1
+
+Re-run the prototype into a NEW folder so the original measurements survive:
+  python study/run_study.py --out study/rerun_1
+Run the audit of the original evidence:
+  python study/verify_evidence.py
+Regenerate paper tables and the scientific figure from the ORIGINAL run:
+  python study/prepare_report.py
+Changing cases or detector code invalidates the original frozen manifest; keep
+the original folder, make a separate study copy, and document a new evaluation.
+
+OPTIONAL TERRAFORM AND CHECKOV REPRODUCTION
+Install Terraform 1.14.0 or place its binary at .tools/terraform.exe on Windows.
+The fixtures pin hashicorp/aws 6.18.0 and include provider lock files.
+  terraform -chdir=study/data/development/D01_a init -backend=false -input=false
+  python study/run_references.py --terraform PATH_TO_TERRAFORM --out study/reference_rerun_1
+This uses the initialized provider directory for all validation runs.
+No credentials are required. Do not run terraform apply on these test fixtures.
+On other operating systems, init may add provider platform checksums; preserve
+the supplied original locks separately.
+
+HOW THE PROGRAM IS ORGANIZED
+detector.py: HCL parser, three-valued predicates, reference graph, two policies.
+generate_cases.py: fixture generator and explicit labels; no detector import.
+run_study.py: development assertions, freeze, timed evaluation, metric aggregation.
+run_references.py: Terraform validation and separate Checkov subprocesses.
+prepare_report.py: derives tables and figure from saved results.
+verify_evidence.py: independently checks counts, metrics, hashes and references.
+PROTOCOL.md: decisions made before evaluation.
+DEVELOPMENT_NOTES.md: fixes made before evaluation.
+ANALYSIS_NOTES.md: interpretation of the unexpected Checkov policy mismatch.
+
+WHAT THIS WORK DOES AND DOES NOT ESTABLISH
+The experiment really ran, but its configurations are constructed. They are not
+36 public projects or deployed systems. A complete-looking configuration does
+not prove that the example AMI can be deployed. P2 means potential exposure
+under declared assumptions, not a successful network connection.
+
+The report openly acknowledges Codex assistance. Read and rerun the examples,
+check the labels yourself, and explain the code in your own words before defense.
+Only claim personal review or execution after you have actually done it.
+The assignment requires English; the defense guide is in English.

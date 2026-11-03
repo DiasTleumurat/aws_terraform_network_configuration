@@ -1,0 +1,650 @@
+[
+  {
+    "scenario": "E01_a",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E01_a",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E01_b",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E01_b",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E02_a",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E02_a",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E02_b",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E02_b",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E03_a",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E03_a",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E03_b",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E03_b",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E04_a",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E04_a",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E04_b",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E04_b",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E05_a",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E05_a",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 9,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E05_b",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E05_b",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 9,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E06_a",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E06_a",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 0,
+      "failed": 2,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E06_b",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E06_b",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E07_a",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E07_a",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E07_b",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E07_b",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E08_a",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E08_a",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E08_b",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E08_b",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E09_a",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E09_a",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E09_b",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E09_b",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E10_a",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E10_a",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E10_b",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E10_b",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E11_a",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E11_a",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E11_b",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E11_b",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E12_a",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E12_a",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  },
+  {
+    "scenario": "E12_b",
+    "command": [
+      "C:\\Users\\iksee\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\.deps\\bin\\checkov",
+      "-d",
+      "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E12_b",
+      "--framework",
+      "terraform",
+      "--check",
+      "CKV_AWS_24",
+      "--skip-download",
+      "--download-external-modules",
+      "false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 8,
+      "checkov_version": "3.3.30"
+    }
+  }
+]

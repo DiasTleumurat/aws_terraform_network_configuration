@@ -1,0 +1,195 @@
+{
+  "metrics": {
+    "A": {
+      "P1": {
+        "units": 48,
+        "TP": 21,
+        "FP": 0,
+        "FN": 0,
+        "TN": 27,
+        "undecided": 0,
+        "undecided_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "decided_coverage": 1.0
+      },
+      "P2": {
+        "units": 24,
+        "TP": 0,
+        "FP": 0,
+        "FN": 12,
+        "TN": 0,
+        "undecided": 24,
+        "undecided_negative": 12,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "decided_coverage": 0.0
+      },
+      "all": {
+        "units": 72,
+        "TP": 21,
+        "FP": 0,
+        "FN": 12,
+        "TN": 27,
+        "undecided": 24,
+        "undecided_negative": 12,
+        "precision": 1.0,
+        "recall": 0.6363636363636364,
+        "f1": 0.7777777777777778,
+        "decided_coverage": 0.6666666666666666
+      }
+    },
+    "B": {
+      "P1": {
+        "units": 48,
+        "TP": 21,
+        "FP": 0,
+        "FN": 0,
+        "TN": 27,
+        "undecided": 0,
+        "undecided_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "decided_coverage": 1.0
+      },
+      "P2": {
+        "units": 24,
+        "TP": 10,
+        "FP": 0,
+        "FN": 2,
+        "TN": 10,
+        "undecided": 4,
+        "undecided_negative": 2,
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "decided_coverage": 0.8333333333333334
+      },
+      "all": {
+        "units": 72,
+        "TP": 31,
+        "FP": 0,
+        "FN": 2,
+        "TN": 37,
+        "undecided": 4,
+        "undecided_negative": 2,
+        "precision": 1.0,
+        "recall": 0.9393939393939394,
+        "f1": 0.96875,
+        "decided_coverage": 0.9444444444444444
+      }
+    }
+  },
+  "raw_timing_count": 336,
+  "frozen_artifacts_unchanged": true,
+  "probe_results": [
+    {
+      "scenario": "U01",
+      "family": "U01",
+      "split": "probe",
+      "mode": "A",
+      "resource": "aws_instance.target",
+      "policy": "P2",
+      "label": "unknown",
+      "decision": "unsupported",
+      "reason": "Relationship policy is disabled in mode A"
+    },
+    {
+      "scenario": "U01",
+      "family": "U01",
+      "split": "probe",
+      "mode": "B",
+      "resource": "aws_instance.target",
+      "policy": "P2",
+      "label": "unknown",
+      "decision": "undetermined",
+      "reason": "Required relationship or expression cannot be resolved"
+    },
+    {
+      "scenario": "U02",
+      "family": "U02",
+      "split": "probe",
+      "mode": "A",
+      "resource": "aws_instance.target",
+      "policy": "P2",
+      "label": "unknown",
+      "decision": "unsupported",
+      "reason": "Relationship policy is disabled in mode A"
+    },
+    {
+      "scenario": "U02",
+      "family": "U02",
+      "split": "probe",
+      "mode": "B",
+      "resource": "aws_instance.target",
+      "policy": "P2",
+      "label": "unknown",
+      "decision": "undetermined",
+      "reason": "Required relationship or expression cannot be resolved"
+    },
+    {
+      "scenario": "U03",
+      "family": "U03",
+      "split": "probe",
+      "mode": "A",
+      "resource": "aws_instance.target",
+      "policy": "P2",
+      "label": "unknown",
+      "decision": "unsupported",
+      "reason": "Relationship policy is disabled in mode A"
+    },
+    {
+      "scenario": "U03",
+      "family": "U03",
+      "split": "probe",
+      "mode": "B",
+      "resource": "aws_instance.target",
+      "policy": "P2",
+      "label": "unknown",
+      "decision": "undetermined",
+      "reason": "Required relationship or expression cannot be resolved"
+    },
+    {
+      "scenario": "U04",
+      "family": "U04",
+      "split": "probe",
+      "mode": "A",
+      "resource": "aws_instance.target",
+      "policy": "P2",
+      "label": "unknown",
+      "decision": "unsupported",
+      "reason": "Relationship policy is disabled in mode A"
+    },
+    {
+      "scenario": "U04",
+      "family": "U04",
+      "split": "probe",
+      "mode": "B",
+      "resource": "aws_instance.target",
+      "policy": "P2",
+      "label": "unknown",
+      "decision": "undetermined",
+      "reason": "Required relationship or expression cannot be resolved"
+    }
+  ]
+}
+{
+  "A": {
+    "median_ms": 9.4586,
+    "q1_ms": 8.867175000000001,
+    "q3_ms": 10.61685,
+    "min_ms": 7.9761,
+    "max_ms": 12.6873
+  },
+  "B": {
+    "median_ms": 9.8001,
+    "q1_ms": 9.1384,
+    "q3_ms": 10.755399999999998,
+    "min_ms": 8.1253,
+    "max_ms": 13.3025
+  },
+  "paired_median_difference_ms": 0.7100999999999997
+}

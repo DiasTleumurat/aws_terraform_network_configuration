@@ -1,0 +1,13 @@
+{
+  "units": 48,
+  "TP": 21,
+  "FP": 1,
+  "FN": 0,
+  "TN": 26,
+  "undecided": 0,
+  "undecided_negative": 0,
+  "precision": 0.9545454545454546,
+  "recall": 1.0,
+  "f1": 0.9767441860465116,
+  "decided_coverage": 1.0
+}

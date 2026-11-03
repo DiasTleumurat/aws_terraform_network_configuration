@@ -1,0 +1,169 @@
+scenario,family,split,mode,resource,policy,label,decision,reason
+E01_a,E01,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E01_a,E01,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E01_a,E01,evaluation,A,aws_instance.target,P2,1,unsupported,Relationship policy is disabled in mode A
+E01_a,E01,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E01_a,E01,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E01_a,E01,evaluation,B,aws_instance.target,P2,1,positive,All three scoped exposure conditions hold
+E01_b,E01,evaluation,A,aws_security_group.main,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E01_b,E01,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E01_b,E01,evaluation,A,aws_instance.target,P2,0,unsupported,Relationship policy is disabled in mode A
+E01_b,E01,evaluation,B,aws_security_group.main,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E01_b,E01,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E01_b,E01,evaluation,B,aws_instance.target,P2,0,negative,At least one scoped exposure condition is false
+E02_a,E02,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E02_a,E02,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E02_a,E02,evaluation,A,aws_instance.target,P2,1,unsupported,Relationship policy is disabled in mode A
+E02_a,E02,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E02_a,E02,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E02_a,E02,evaluation,B,aws_instance.target,P2,1,positive,All three scoped exposure conditions hold
+E02_b,E02,evaluation,A,aws_security_group.main,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E02_b,E02,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E02_b,E02,evaluation,A,aws_instance.target,P2,0,unsupported,Relationship policy is disabled in mode A
+E02_b,E02,evaluation,B,aws_security_group.main,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E02_b,E02,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E02_b,E02,evaluation,B,aws_instance.target,P2,0,negative,At least one scoped exposure condition is false
+E03_a,E03,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E03_a,E03,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E03_a,E03,evaluation,A,aws_instance.target,P2,1,unsupported,Relationship policy is disabled in mode A
+E03_a,E03,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E03_a,E03,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E03_a,E03,evaluation,B,aws_instance.target,P2,1,positive,All three scoped exposure conditions hold
+E03_b,E03,evaluation,A,aws_security_group.main,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E03_b,E03,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E03_b,E03,evaluation,A,aws_instance.target,P2,0,unsupported,Relationship policy is disabled in mode A
+E03_b,E03,evaluation,B,aws_security_group.main,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E03_b,E03,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E03_b,E03,evaluation,B,aws_instance.target,P2,0,negative,At least one scoped exposure condition is false
+E04_a,E04,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E04_a,E04,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E04_a,E04,evaluation,A,aws_instance.target,P2,1,unsupported,Relationship policy is disabled in mode A
+E04_a,E04,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E04_a,E04,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E04_a,E04,evaluation,B,aws_instance.target,P2,1,positive,All three scoped exposure conditions hold
+E04_b,E04,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E04_b,E04,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E04_b,E04,evaluation,A,aws_instance.target,P2,0,unsupported,Relationship policy is disabled in mode A
+E04_b,E04,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E04_b,E04,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E04_b,E04,evaluation,B,aws_instance.target,P2,0,negative,At least one scoped exposure condition is false
+E05_a,E05,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E05_a,E05,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E05_a,E05,evaluation,A,aws_instance.target,P2,1,unsupported,Relationship policy is disabled in mode A
+E05_a,E05,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E05_a,E05,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E05_a,E05,evaluation,B,aws_instance.target,P2,1,positive,All three scoped exposure conditions hold
+E05_b,E05,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E05_b,E05,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E05_b,E05,evaluation,A,aws_instance.target,P2,0,unsupported,Relationship policy is disabled in mode A
+E05_b,E05,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E05_b,E05,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E05_b,E05,evaluation,B,aws_instance.target,P2,0,negative,At least one scoped exposure condition is false
+E06_a,E06,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E06_a,E06,evaluation,A,aws_security_group.other,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E06_a,E06,evaluation,A,aws_instance.target,P2,1,unsupported,Relationship policy is disabled in mode A
+E06_a,E06,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E06_a,E06,evaluation,B,aws_security_group.other,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E06_a,E06,evaluation,B,aws_instance.target,P2,1,positive,All three scoped exposure conditions hold
+E06_b,E06,evaluation,A,aws_security_group.main,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E06_b,E06,evaluation,A,aws_security_group.other,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E06_b,E06,evaluation,A,aws_instance.target,P2,0,unsupported,Relationship policy is disabled in mode A
+E06_b,E06,evaluation,B,aws_security_group.main,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E06_b,E06,evaluation,B,aws_security_group.other,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E06_b,E06,evaluation,B,aws_instance.target,P2,0,negative,At least one scoped exposure condition is false
+E07_a,E07,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E07_a,E07,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E07_a,E07,evaluation,A,aws_instance.target,P2,1,unsupported,Relationship policy is disabled in mode A
+E07_a,E07,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E07_a,E07,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E07_a,E07,evaluation,B,aws_instance.target,P2,1,positive,All three scoped exposure conditions hold
+E07_b,E07,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E07_b,E07,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E07_b,E07,evaluation,A,aws_instance.target,P2,0,unsupported,Relationship policy is disabled in mode A
+E07_b,E07,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E07_b,E07,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E07_b,E07,evaluation,B,aws_instance.target,P2,0,negative,At least one scoped exposure condition is false
+E08_a,E08,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E08_a,E08,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E08_a,E08,evaluation,A,aws_instance.target,P2,1,unsupported,Relationship policy is disabled in mode A
+E08_a,E08,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E08_a,E08,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E08_a,E08,evaluation,B,aws_instance.target,P2,1,positive,All three scoped exposure conditions hold
+E08_b,E08,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E08_b,E08,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E08_b,E08,evaluation,A,aws_instance.target,P2,0,unsupported,Relationship policy is disabled in mode A
+E08_b,E08,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E08_b,E08,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E08_b,E08,evaluation,B,aws_instance.target,P2,0,negative,At least one scoped exposure condition is false
+E09_a,E09,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E09_a,E09,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E09_a,E09,evaluation,A,aws_instance.target,P2,1,unsupported,Relationship policy is disabled in mode A
+E09_a,E09,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E09_a,E09,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E09_a,E09,evaluation,B,aws_instance.target,P2,1,positive,All three scoped exposure conditions hold
+E09_b,E09,evaluation,A,aws_security_group.main,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E09_b,E09,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E09_b,E09,evaluation,A,aws_instance.target,P2,0,unsupported,Relationship policy is disabled in mode A
+E09_b,E09,evaluation,B,aws_security_group.main,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E09_b,E09,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E09_b,E09,evaluation,B,aws_instance.target,P2,0,negative,At least one scoped exposure condition is false
+E10_a,E10,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E10_a,E10,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E10_a,E10,evaluation,A,aws_instance.target,P2,1,unsupported,Relationship policy is disabled in mode A
+E10_a,E10,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E10_a,E10,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E10_a,E10,evaluation,B,aws_instance.target,P2,1,positive,All three scoped exposure conditions hold
+E10_b,E10,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E10_b,E10,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E10_b,E10,evaluation,A,aws_instance.target,P2,0,unsupported,Relationship policy is disabled in mode A
+E10_b,E10,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E10_b,E10,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E10_b,E10,evaluation,B,aws_instance.target,P2,0,negative,At least one scoped exposure condition is false
+E11_a,E11,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E11_a,E11,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E11_a,E11,evaluation,A,aws_instance.target,P2,1,unsupported,Relationship policy is disabled in mode A
+E11_a,E11,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E11_a,E11,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E11_a,E11,evaluation,B,aws_instance.target,P2,1,undetermined,Required relationship or expression cannot be resolved
+E11_b,E11,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E11_b,E11,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E11_b,E11,evaluation,A,aws_instance.target,P2,0,unsupported,Relationship policy is disabled in mode A
+E11_b,E11,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E11_b,E11,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E11_b,E11,evaluation,B,aws_instance.target,P2,0,undetermined,Required relationship or expression cannot be resolved
+E12_a,E12,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E12_a,E12,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E12_a,E12,evaluation,A,aws_instance.target,P2,1,unsupported,Relationship policy is disabled in mode A
+E12_a,E12,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E12_a,E12,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E12_a,E12,evaluation,B,aws_instance.target,P2,1,undetermined,Required relationship or expression cannot be resolved
+E12_b,E12,evaluation,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E12_b,E12,evaluation,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E12_b,E12,evaluation,A,aws_instance.target,P2,0,unsupported,Relationship policy is disabled in mode A
+E12_b,E12,evaluation,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+E12_b,E12,evaluation,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+E12_b,E12,evaluation,B,aws_instance.target,P2,0,undetermined,Required relationship or expression cannot be resolved
+U01,U01,probe,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+U01,U01,probe,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+U01,U01,probe,A,aws_instance.target,P2,unknown,unsupported,Relationship policy is disabled in mode A
+U01,U01,probe,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+U01,U01,probe,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+U01,U01,probe,B,aws_instance.target,P2,unknown,undetermined,Required relationship or expression cannot be resolved
+U02,U02,probe,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+U02,U02,probe,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+U02,U02,probe,A,aws_instance.target,P2,unknown,unsupported,Relationship policy is disabled in mode A
+U02,U02,probe,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+U02,U02,probe,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+U02,U02,probe,B,aws_instance.target,P2,unknown,undetermined,Required relationship or expression cannot be resolved
+U03,U03,probe,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+U03,U03,probe,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+U03,U03,probe,A,aws_instance.target,P2,unknown,unsupported,Relationship policy is disabled in mode A
+U03,U03,probe,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+U03,U03,probe,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+U03,U03,probe,B,aws_instance.target,P2,unknown,undetermined,Required relationship or expression cannot be resolved
+U04,U04,probe,A,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+U04,U04,probe,A,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+U04,U04,probe,A,aws_instance.target,P2,unknown,unsupported,Relationship policy is disabled in mode A
+U04,U04,probe,B,aws_security_group.main,P1,1,positive,Inline unrestricted IPv4 SSH ingress predicate
+U04,U04,probe,B,aws_security_group.other,P1,0,negative,Inline unrestricted IPv4 SSH ingress predicate
+U04,U04,probe,B,aws_instance.target,P2,unknown,undetermined,Required relationship or expression cannot be resolved

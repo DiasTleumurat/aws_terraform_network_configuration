@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\caption{Evaluation by policy and mode. P1 has 48 units, P2 has 24, and both policies have 72. P, R, and C denote precision, recall, and decided coverage. U counts all undecided cases and overlaps FN when the reference label is positive; undecided negatives are not TN.}
+\label{tab:metrics}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Policy & Mode & TP & FP & FN & TN & U & P (\%) & R (\%) & F1 (\%) & C (\%)\\
+\midrule
+P1 & A and B & 21 & 0 & 0 & 27 & 0 & 100.0 & 100.0 & 100.0 & 100.0\\
+P2 & A & 0 & 0 & 12 & 0 & 24 & N/A & 0.0 & 0.0 & 0.0\\
+P2 & B & 10 & 0 & 2 & 10 & 4 & 100.0 & 83.3 & 90.9 & 83.3\\
+Both & A & 21 & 0 & 12 & 27 & 24 & 100.0 & 63.6 & 77.8 & 66.7\\
+Both & B & 31 & 0 & 2 & 37 & 4 & 100.0 & 93.9 & 96.9 & 94.4\\
+\bottomrule
+\end{tabular}
+\end{table*}

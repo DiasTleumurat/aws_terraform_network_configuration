@@ -1,0 +1,187 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        41,
+                        "resource \"aws_security_group\" \"other\" {\n"
+                    ],
+                    [
+                        42,
+                        "  name        = \"other-ssh\"\n"
+                    ],
+                    [
+                        43,
+                        "  description = \"Study comparison group\"\n"
+                    ],
+                    [
+                        44,
+                        "  vpc_id      = aws_vpc.v.id\n"
+                    ],
+                    [
+                        45,
+                        "  ingress {\n"
+                    ],
+                    [
+                        46,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        47,
+                        "    from_port   = 22\n"
+                    ],
+                    [
+                        48,
+                        "    to_port     = 22\n"
+                    ],
+                    [
+                        49,
+                        "    cidr_blocks = [\"192.0.2.10/32\"]\n"
+                    ],
+                    [
+                        50,
+                        "  }\n"
+                    ],
+                    [
+                        51,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\main.tf",
+                "file_abs_path": "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E02_a\\main.tf",
+                "repo_file_path": "/study/data/evaluation/E02_a/main.tf",
+                "file_line_range": [
+                    41,
+                    51
+                ],
+                "resource": "aws_security_group.other",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E02_a\\main.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "ingress/[0]/from_port",
+                        "ingress/[0]/to_port",
+                        "ingress/[0]/cidr_blocks",
+                        "ingress/[0]/ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        29,
+                        "resource \"aws_security_group\" \"main\" {\n"
+                    ],
+                    [
+                        30,
+                        "  name        = \"main-ssh\"\n"
+                    ],
+                    [
+                        31,
+                        "  description = \"Study main group\"\n"
+                    ],
+                    [
+                        32,
+                        "  vpc_id      = aws_vpc.v.id\n"
+                    ],
+                    [
+                        33,
+                        "  ingress {\n"
+                    ],
+                    [
+                        34,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        35,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        36,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        37,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        38,
+                        "  }\n"
+                    ],
+                    [
+                        39,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\main.tf",
+                "file_abs_path": "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E02_a\\main.tf",
+                "repo_file_path": "/study/data/evaluation/E02_a/main.tf",
+                "file_line_range": [
+                    29,
+                    39
+                ],
+                "resource": "aws_security_group.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\iksee\\Documents\\ChatGPT\\RMT\\study\\data\\evaluation\\E02_a\\main.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 8,
+        "checkov_version": "3.3.30"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

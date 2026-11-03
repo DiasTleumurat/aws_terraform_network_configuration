@@ -1,0 +1,153 @@
+ASSIGNMENT 4 ORAL DEFENSE
+Dias Tleumurat | 242048 | CS-2407
+Serik Abay | 242627 | CS-2407
+
+Use this as a speaking outline after reviewing and rerunning the study. It is
+not a statement that you already performed any personal review described here.
+The report acknowledges AI-assisted construction, execution and writing.
+
+4-5-MINUTE OUTLINE
+
+0:00-0:35 — Topic and question
+My diploma topic is Research on Methods for Identifying Cloud Infrastructure
+Vulnerabilities Based on Configuration Analysis. For Assignment 4, the question
+is whether following relationships in AWS Terraform adds useful evidence about
+potential public SSH exposure, and what processing cost this introduces.
+A security group allowing SSH is different from a publicly exposed instance.
+
+0:35-1:20 — Method and policies
+The method is controlled software testing with a paired comparison. Both modes
+receive the same files. Mode A checks whether a security group permits TCP port
+22 from 0.0.0.0/0, or permits all protocols. This is P1. Mode B keeps that check
+and adds P2. It follows the instance's security group, public IPv4 setting,
+subnet, route-table association, and internet gateway.
+The important design limitation is that B adds a policy. A's unsupported P2
+results do not mean that it checked the instances and found them safe.
+
+1:20-2:00 — Data and evidence
+There are 36 constructed configurations: eight for development, 24 for
+evaluation, and four probes with unknown inputs. Evaluation contains 12 paired
+families. Each case has two security groups and one instance, so there are
+48 P1 units and 24 P2 units. Labels were written separately before scanning,
+but they were not independently reviewed by another assessor.
+All 36 files passed Terraform validation. The package contains source, labels,
+raw JSON, timing records, commands, and a hash manifest.
+
+2:00-2:45 — Show the practical work
+Open E05_a/main.tf and E05_b/main.tf. Both include an unrelated public route
+table. In the corrected variant, the route table associated with the target
+subnet has no default internet route. Run the demo in mode B on both files.
+Point to the P2 decision and the evidence.predicates object.
+Explain: the open security-group rule still violates P1, but P2 becomes negative
+because the required route is absent. The unrelated table must not determine
+the target instance's result.
+If time permits, show E11_a: its public-address value comes from a variable
+default. The prototype returns undetermined because its resolver is limited.
+
+2:45-3:35 — Results and the unexpected reference result
+Both prototype modes correctly classified all 48 security-group units.
+Mode B detected 10 of 12 labeled instance exposures. Recall is 10 divided by
+12, or 83.3 percent. There were four undecided cases: two positive and two
+negative. The two positive cases count as false negatives. Precision is
+100 percent on this small corpus, but that does not prove zero false positives
+on real projects.
+Checkov agreed with 47 of 48 security-group labels. It also flagged UDP port
+22, while this study defines SSH using TCP. This is a difference in policy
+meaning, so I do not claim the prototype is better than Checkov.
+
+3:35-4:15 — Cost and limitations
+Across seven repetitions per mode and case, median warm-process time was about
+9.46 milliseconds for A and 9.80 milliseconds for B. Startup and imports were
+excluded. The median paired difference was about 0.71 milliseconds.
+These are small local measurements, not production performance.
+The main limitations are constructed and related fixtures, no independent
+labeling, incomplete expression resolution, and no live reachability test.
+The code and report were prepared with Codex assistance, which is acknowledged.
+
+4:15-4:40 — Conclusion and next step
+The pilot shows that explicit relationships can add instance-level coverage
+without changing the shared attribute check. It also exposes a concrete
+limitation: value resolution. The next step is to resolve more Terraform
+expressions and evaluate independently labeled public configurations.
+
+LIVE DEMONSTRATION COMMANDS
+From the project root in PowerShell:
+  .\run_demo.ps1 -Scenario E05_a -Mode B
+  .\run_demo.ps1 -Scenario E05_b -Mode B
+  .\run_demo.ps1 -Scenario E11_a -Mode B
+  .\run_demo.ps1 -Scenario E05_a -Mode A
+Use the first two during the short defense; keep the others ready for questions.
+If script execution is restricted, use the Python command from START_HERE.txt.
+
+PRACTICE QUESTIONS AND ACCURATE ANSWERS
+
+Why is this empirical if the data is constructed?
+The inputs are constructed, but the programs were actually executed and their
+outputs and timings were recorded. It is a controlled software experiment.
+Its external validity is limited; it is not a survey of production systems.
+
+What are the independent and dependent variables?
+Independent variable: prototype mode A or B. Dependent variables: per-policy
+decisions, recall, precision, F1, decided coverage, and warm-process time.
+The same configurations, parser and shared P1 code are controlled.
+
+Is this proof that graph algorithms are better?
+No. The intervention also adds a policy. It demonstrates the coverage of the
+implemented relationship capability, not the superiority of a graph over an
+equally capable non-graph algorithm.
+
+Why are 4 undecided cases not 4 false negatives?
+Only 2 of those cases have positive reference labels. They count as FN.
+The other 2 are negative reference cases with no decision, so they are not TN.
+The U column overlaps FN and must not be added as a disjoint confusion category.
+
+How can recall and coverage both be 83.3 percent?
+They have different denominators: recall is 10/12 known positive instances;
+coverage is 20/24 instances with a positive or negative decision. Equal numbers
+are coincidental for this dataset.
+
+Why is A's P2 precision N/A, but recall zero?
+A produces no positive P2 predictions, so TP+FP=0. Precision is undefined.
+There are 12 positive labels, all missed, so recall is 0/12=0.
+
+Why does 9.800 minus 9.459 not equal 0.710 milliseconds?
+The first calculation subtracts two overall medians. The paired value is the
+median of the 24 per-scenario B-minus-A differences. These operations differ.
+
+Does terraform validate confirm that a configuration is secure?
+No. It verifies syntax and provider-schema consistency. It does not establish
+security, valid AMI existence, deployed behavior, or actual SSH reachability.
+
+Why does the Checkov disagreement not prove a false alarm?
+Under our narrower TCP-SSH labels it is nominally a false positive. However,
+the selected Checkov check uses a broader port-22 condition and flags UDP too.
+Different policy meanings prevent a fair direct accuracy ranking.
+
+What exactly does the graph contain?
+Resource addresses are nodes. Explicit resource-ID references are directed
+edges with the source attribute recorded. For example, an instance points to
+its subnet, and a route-table-association node points to both subnet and table.
+The detector searches the relevant association instead of any public route.
+
+Why are unknown values not treated as false?
+An unresolved input does not establish that exposure is absent. A known false
+conjunct can settle the defined conjunction, but otherwise the result is unknown.
+
+Is the test set independent?
+Families are separated from development, but all share a generator and base
+topology. Labels and implementation share an AI-assisted authoring workflow.
+There was no independent assessor. Do not claim fully independent validation.
+
+What is the most useful next improvement?
+Resolve variable defaults and local references, preserve unknowns for external
+inputs, then test on a new independently labeled dataset. Do not tune on the
+same reserved set and present the rerun as an unseen evaluation.
+
+BEFORE THE DEFENSE
+- Read detector.py and explain rule_open, all3/any3, build_graph and
+  instance_exposure without reading this script aloud.
+- Inspect E05_a/b, E02_b, E11_a/b and the raw output for each.
+- Re-run the demonstration yourself and understand the output.
+- Be able to compute 10/12 recall and 20/24 coverage manually.
+- Keep the report, source and evidence archive available offline.
+- Time your speech; omit optional examples if it exceeds five minutes.

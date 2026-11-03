@@ -1,0 +1,254 @@
+[
+  {
+    "scenario": "D01_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "D01_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "D02_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "D02_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "D03_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "D03_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "D04_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "D04_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E01_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E01_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E02_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E02_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E03_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E03_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E04_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E04_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E05_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E05_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E06_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E06_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E07_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E07_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E08_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E08_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E09_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E09_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E10_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E10_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E11_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E11_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E12_a",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "E12_b",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "U01",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "U02",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "U03",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  },
+  {
+    "scenario": "U04",
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "exit_code": 0
+  }
+]

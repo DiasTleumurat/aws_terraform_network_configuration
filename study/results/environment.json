@@ -1,0 +1,16 @@
+{
+  "time_utc": "2026-10-25T15:09:05.825326+00:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "os": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "logical_cpus": 16,
+  "packages": {
+    "python-hcl2": "8.1.4",
+    "networkx": "2.6.3",
+    "checkov": "3.3.30",
+    "matplotlib": "3.11.2"
+  },
+  "timing_scope": "warm process: read + parse + checks + optional graph + JSON serialize; excludes startup/imports/result-file writes",
+  "repetitions": 7,
+  "warmups_per_mode_case": 1
+}

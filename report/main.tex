@@ -1,0 +1,139 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,amsmath,array,url,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{balance}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\title{Research on Methods for Identifying Cloud Infrastructure Vulnerabilities Based on Configuration Analysis}
+\author{\IEEEauthorblockN{Dias Tleumurat (ID 242048) \quad Serik Abay (ID 242627)}
+\IEEEauthorblockA{Group CS-2407\\
+Astana IT University\\
+Research Methods and Tools \quad Assignment 4\\
+Instructor Yessentay Neilya \quad 25 October 2026}}
+\begin{document}
+\maketitle
+\input{results_macros}
+\begin{abstract}
+An unrestricted security-group rule and an internet-exposed instance are different configuration conditions. This pilot evaluates whether adding explicit resource relationships to attribute checks identifies the latter condition while preserving the former check. A Python prototype was run in two modes on 24 constructed evaluation configurations, after eight development configurations; four additional probes tested unresolved inputs. Both modes correctly classified all 48 security-group units. The relationship mode detected \BExposureTP{} of 12 labeled instance exposures, made no positive predictions on the 12 negative cases, and abstained on four expression-dependent cases. Its instance-policy recall was \BExposureRecall{}\%, with \BExposureCoverage{}\% decided coverage. The Checkov reference agreed with 47 of 48 security-group labels; one UDP case exposed a policy-mapping difference. Median warm-process analysis times were \ATime{} ms and \BTime{} ms. The result demonstrates added policy coverage within a constrained fixture set, rather than production effectiveness, runtime reachability, or superiority over Checkov.
+\end{abstract}
+\begin{IEEEkeywords}
+Infrastructure as Code, Terraform, cloud configuration, static analysis, empirical pilot
+\end{IEEEkeywords}
+
+\section{Research Question and Scope}
+Cloud configurations can contain security weaknesses before deployment. Verdet et al.\ studied security-policy adoption across 812 public Terraform projects using static analysis, motivating systematic examination of configuration policies \cite{verdet}. This study addresses a narrower problem: a rule permitting SSH from every IPv4 address does not, by itself, identify which instance has a public network path. The security group, address configuration, subnet association, route table, and internet gateway must be considered together \cite{awsigw,awssg}.
+
+The research question is: \emph{On small AWS Terraform configurations, how does adding explicit resource relationships change coverage of potential direct IPv4 SSH exposure, shared-policy accuracy, and analysis time?} H1 predicts that the relationship mode will identify more labeled instance exposures than the attribute-only mode. H2 predicts identical outputs for the shared security-group policy. Runtime is measured descriptively, without a prespecified overhead threshold.
+
+The pilot retains the exact diploma topic and two-mode comparison from Assignment 3. Its scope is reduced from approximately 60 planned scenarios and three or four policies to 36 scenarios and two policies. Eight scenarios support development, 24 support evaluation, and four probe uncertainty. IPv6, IAM, modules, drift, LLM-based detection, and live deployment remain outside scope. This is a practical first step toward the diploma study, rather than completion of its full evaluation.
+
+\section{Empirical Method and Study Design}
+\subsection{Controlled Paired Testing}
+The primary method is controlled software testing with a paired quantitative comparison, supported by prototyping and a reference benchmark. Each mode receives the same configuration and reference labels. A checks individual security-group attributes. B retains that exact check and adds a relationship policy implemented with a directed graph.
+
+The treatment therefore adds both contextual information and a policy capability. It is an ablation of that capability, not a comparison between equally expressive algorithms. Shared-policy accuracy is separated from added-policy coverage: a pooled recall increase must not be mistaken for improved accuracy on unchanged checks.
+
+\subsection{Operational Definitions}
+\textbf{P1, unrestricted IPv4 SSH ingress:} a security group has an inline ingress rule whose source includes literal \code{0.0.0.0/0}, with TCP and a port interval containing 22, or with all protocols permitted. TCP names and numeric values are supported. P1 is labeled at security-group level, including unattached groups.
+
+\textbf{P2, potential direct IPv4 SSH exposure:} an instance is associated with a P1-positive group, has public IPv4 assignment enabled explicitly or through the subnet default, and belongs to a subnet explicitly associated with a route table containing a default route to an internet gateway in the same VPC. Let $S$, $A$, and $R$ denote these conditions:
+\begin{equation}
+E_{\mathrm{SSH}}=S\land A\land R.
+\end{equation}
+This predicate concerns intended configuration. It assumes a complete resource inventory, a default allowing network ACL, one primary interface, and no competing routes. No actual allocated address, SSH service, host firewall, successful connection, or exploit is observed. A negative P2 label means the defined conjunction is absent; it does not certify general security. Narrower internet routes, split-CIDR encodings, and Elastic IP associations are outside this pilot.
+
+The HCL parser does not fully evaluate Terraform expressions. B follows explicit resource ID references. Missing inputs and unsupported expressions produce \emph{undetermined} unless a known false conjunct establishes a negative result. A reports P2 as \emph{unsupported}; unassessed instances are never represented as secure.
+
+\subsection{Materials and Reference Labels}
+Each constructed configuration contains two security groups and one target instance. Four development families and 12 evaluation families each contain an exposure variant and a correction variant. Both members of a family remain in one split. Evaluation has 48 P1 units and 24 P2 units, including 12 positive and 12 negative P2 labels. Four uncertainty probes are separate.
+
+Evaluation varies port intervals, all-protocol rules, numeric TCP, multiple security groups, subnet defaults, multiple ingress rules, and unrelated open groups or route tables. Two families use definite variable defaults and local references that exceed the prototype resolver. These cases remain in evaluation: their labels are knowable from source even though the prototype cannot decide them.
+
+Labels and descriptions were specified in separate CSV files before scanning, using the written policies and AWS semantics \cite{awsigw,awssg}. The generator never imports the detector. However, fixtures, labels, and code were developed in the same AI-assisted workflow, without independent or blind labeling. Families share a generator and base topology. The split prevents direct reuse of development variants but does not establish generalization to unrelated public repositories.
+
+\subsection{Metrics and Timing}
+An assessment unit is a scenario--resource--policy tuple. Reference positives without a positive prediction count as false negatives, including unsupported and undetermined decisions. Undecided reference negatives are not true negatives. Metrics are:
+\begin{equation}
+\begin{aligned}
+P&=\frac{TP}{TP+FP},\qquad R=\frac{TP}{TP+FN},\\
+F_1&=\frac{2TP}{2TP+FP+FN}.
+\end{aligned}
+\end{equation}
+Zero-denominator ratios are N/A. Decided coverage is the fraction receiving a positive or negative decision. Unknown reference labels are excluded from primary accuracy denominators, with outputs retained separately.
+
+Timing includes file reading, parsing, policy checks, graph construction when enabled, and JSON serialization. Startup, imports, and result-file writes are excluded. One warm-up per mode and case precedes seven paired repetitions with alternating execution order. The median is computed per scenario, followed by the median and interquartile range (IQR) across 24 scenario medians. The median paired B-minus-A difference is also reported. Repeated timings are not independent security observations; no significance test is applied.
+
+\section{Practical Investigation}
+\subsection{Implementation and Execution}
+The implementation uses Python \PythonVersion{}, python-hcl2 8.1.4 \cite{hcl}, and NetworkX 2.6.3 on Windows. Parsing converts declarations into a common resource mapping. P1 inspects ingress attributes. In B, nodes represent resources and labeled edges represent explicit ID references. Traversal links the instance to its groups and subnet, and the subnet association to its route table and gateway. Outputs include the resource, policy, decision, reason, and supporting attributes or path.
+
+Development checks exposed a parser namespace conflict with Checkov's HCL fork and the current parser's quote-preserving behavior. These were corrected before evaluation by isolating dependencies and setting serialization options explicitly. All 48 development assertions then passed. The detector, generator, protocol, labels, and scenarios were hashed before the first recorded evaluation; hashes remained unchanged during that run.
+
+Terraform 1.14.0 with AWS provider 6.18.0 validated \ValidatedCases{} configurations. Validation checks language and provider-schema consistency, not security ground truth \cite{tfvalidate}. Example AMI identifiers are inert literals; no plan or apply was performed. The prototype produced 56 raw mode outputs for 24 evaluation cases and four probes, plus \TimingCount{} timing observations. Nothing was deployed.
+
+\subsection{Reference Scanner and Evidence}
+Checkov 3.3.30 ran in separate processes on each evaluation directory with only built-in \code{CKV\_AWS\_24} selected and external downloads disabled. It was selected as a candidate P1 reference. Analysis subsequently found that its port-22 condition is broader than the study's TCP SSH condition in one UDP case. Unrelated checks were not scored. No semantically equivalent P2 mapping was selected, so P2 does not rank Checkov against the prototype. Checkov already supports connection-based policies \cite{checkovgraph}; such analysis is not claimed as a new capability absent from that tool.
+
+The supplementary archive contains configurations, labels, scenario specifications, source code, dependency versions, commands, SHA-256 manifests, raw JSON, validation reports, stderr, and timing CSV. Results can be regenerated from these records. A minimal demonstration compares E05\_a and E05\_b: an unrelated public route table remains unchanged while the associated table's route is removed. This tests whether the detector follows the target subnet's actual association.
+
+\section{Results and Analysis}
+\subsection{Shared Policy and Added Coverage}
+Table~\ref{tab:metrics} separates the policies. A and B matched all 48 P1 labels, with \PoneTP{} true positives and \PoneTN{} true negatives. H2 is supported within this corpus, although equality is expected because A and B share the P1 implementation.
+\input{metrics_table}
+
+The reference scan produced 22 Checkov failures and 26 passes, agreeing with 47 of 48 P1 labels. The disagreement is E02\_b: UDP port 22 is permitted, while P1 requires TCP SSH or all protocols. Inspection of the installed rule confirmed a port-range test without a TCP restriction. This is a semantic mismatch, not evidence that Checkov is incorrect under its own policy. Raw outputs and the original 48-label comparison are retained, but Checkov is excluded from the matched-policy metric table and no performance ranking is claimed.
+
+A made no P2 decision because the policy is disabled; its 12 missed positive instances count as false negatives and precision is undefined. B detected \BExposureTP{} of 12 exposures, supporting H1 as a coverage result. Its precision was 100\%, recall \BExposureRecall{}\%, F1 \BExposureFOne{}\%, and decided coverage \BExposureCoverage{}\%. No false positive P2 predictions were observed; this does not establish a zero false positive rate in production.
+
+Across both policies, A's recall was \AOverallRecall{}\% and B's was \BOverallRecall{}\%. This pooled change mainly reflects the extra P2 capability, not improvement to P1. Figure~\ref{fig:decisions} keeps the abstentions visible.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/decisions.pdf}
+\caption{Decisions on 24 labeled instance cases. Source: recorded pilot predictions. Positive and negative denote scanner decisions; unsupported and undetermined cases remain visible.}
+\label{fig:decisions}
+\end{figure}
+
+\subsection{Errors and Counterexamples}
+Four P2 cases, E11\_a/b and E12\_a/b, were undetermined in B because it does not resolve variable defaults or local aliases. Two reference positives therefore contribute two false negatives. Two reference negatives remain undecided rather than becoming true negatives. Restricting the denominator to 20 decided instances would yield a perfect score but conceal this limitation; primary metrics retain all 24 labeled instances.
+
+For E05\_b, B correctly rejects scoped exposure despite a public route in an unassociated table. For E06\_b, it distinguishes an unrelated open group from the restricted group attached to the target. E08 correctly uses the subnet public-address default when the instance setting is omitted. These examples demonstrate relationship handling within the supported subset. P1 alerts that persist after a P2 correction are not false positives: they describe different conditions.
+
+All four separate probes have unknown P2 labels because a required external input is unspecified. B returned undetermined for all four; A returned unsupported. They demonstrate explicit uncertainty handling, not four additional correct classifications.
+
+\subsection{Processing Cost}
+Table~\ref{tab:runtime} summarizes \TimingCount{} measurements. The median paired increase was \TimeDelta{} ms. This warm-process difference includes graph and evidence serialization overhead. Small inputs, scheduling, and cached files limit interpretation. Checkov startup and its broader framework were excluded from the timing comparison.
+\input{runtime_table}
+
+\section{Discussion and Limitations}
+The pilot answers the research question conditionally: relationships add instance-level evidence while preserving the shared attribute check. The most informative examples contain resources that appear relevant globally but are outside the target instance's path. Correct associations matter for the selected exposure predicate.
+
+The missed positive cases identify a distinct development priority: Terraform value resolution. Extending expression support, or consuming a controlled plan representation, addresses a different problem from adding graph edges. Unknown inputs must nevertheless remain unknown.
+
+Several threats constrain validity. The dataset is small, constructed, and balanced for P2 by design; it does not estimate real-project exposure prevalence. Paired corrections and shared topology reduce independence. The same workflow generated labels, fixtures, and logic, so agreement can reflect shared assumptions or mistakes. Hashes establish which artifacts were used, not that labels are unbiased. Independent review and external cases are required for stronger accuracy claims.
+
+P2 also operationalizes a limited configuration conjunction, not reachability. It excludes alternative interfaces, Elastic IPs, ACL rules, host firewalls, deployed state, and many Terraform constructs. Schema validation does not prove deployability, especially with example AMI IDs. A deliberately lacks P2, making pooled recall a capability comparison rather than a benchmark of equivalent production scanners. The Checkov mapping discrepancy shows why similarly named checks cannot automatically be treated as equivalent. Agreement on the remaining units is a cross-check, not independent proof of the labels.
+
+Finally, timing describes small warm-cache executions on one laptop, not full-project CI latency or scalability. A diploma evaluation should add independently reviewed public configurations, expression-rich cases, matched reference-tool policy mappings, and larger topologies. Tuning after inspection of this evaluation would require a new reserved dataset.
+
+\balance
+\section{Conclusion}
+Adding explicit relationships identified \BExposureTP{} of 12 labeled instance exposures while leaving all 48 shared security-group decisions unchanged. Four expression-dependent cases remained undecided, including two missed positive instances. The outcome is a reproducible pilot and a demonstrated limitation, rather than production-ready detection. Findings justify extending value resolution and independently evaluating broader configurations.
+
+\section*{Tool Acknowledgment}
+OpenAI Codex assisted with fixture construction, implementation, execution, analysis, and drafting. Numerical results derive from preserved program outputs; fixtures are constructed. This study does not represent independently conducted manual labeling or live AWS verification.
+
+\begin{thebibliography}{6}
+\bibitem{verdet}
+A. Verdet, M. Hamdaqa, L. Da Silva, and F. Khomh, \emph{Assessing the adoption of security policies by developers in terraform across different cloud providers}, Empirical Software Engineering, vol. 30, art. 74, 2025, doi: 10.1007/s10664-024-10610-0.
+\bibitem{awsigw}
+Amazon Web Services, \emph{Enable internet access for a VPC using an internet gateway}, Amazon VPC User Guide. Accessed Oct. 25, 2026. \url{https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html}
+\bibitem{awssg}
+Amazon Web Services, \emph{Control traffic to your AWS resources using security groups}, Amazon VPC User Guide. Accessed Oct. 25, 2026. \url{https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html}
+\bibitem{tfvalidate}
+HashiCorp, \emph{terraform validate command reference}. Accessed Oct. 25, 2026. \url{https://developer.hashicorp.com/terraform/cli/commands/validate}
+\bibitem{checkovgraph}
+Checkov, \emph{Create custom policy YAML attribute check and composite}. Accessed Oct. 25, 2026. \url{https://www.checkov.io/3.Custom%20Policies/YAML%20Custom%20Policies.html}
+\bibitem{hcl}
+Amplify Education, \emph{python-hcl2}, version 8.1.4. Accessed Oct. 25, 2026. \url{https://github.com/amplify-education/python-hcl2}
+\end{thebibliography}
+\end{document}
